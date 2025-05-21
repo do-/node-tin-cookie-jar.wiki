@@ -1,5 +1,5 @@
 The node.js ecosystem contains several modules implementing _cookie jars_: client side named collections of [HTTP Cookies](https://datatracker.ietf.org/doc/html/rfc6265), for instance:
-* [`tough-cookie`](https://github.com/salesforce/tough-cookie): backed by [Salesforce](https://github.com/salesforce), this is a massively adopted, fully documented and (maybe even a bit overly) feature rich library, natively available as [ESM](https://nodejs.org/api/esm.html) only;
-* [`cookiejar`](https://github.com/bmeck/node-cookiejar): a fairly popular [CommonJS](https://nodejs.org/api/modules.html) module doing the job, but barely documented and not at all easy to learn by source code.
+* [`tough-cookie`](https://github.com/salesforce/tough-cookie): backed by [Salesforce](https://github.com/salesforce), this is a massively adopted, perfectly documented and (maybe even a bit overly) feature rich library, natively available as [ESM](https://nodejs.org/api/esm.html) only;
+* [`cookiejar`](https://github.com/bmeck/node-cookiejar): a fairly popular [CommonJS](https://nodejs.org/api/modules.html) module doing the job, but barely described and not at all easy to learn by source code.
 
 Having looked up for a tiny CJS cookie jar, fully covered by both documentation and tests, the author finally decided to make his own one.
