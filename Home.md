@@ -1,2 +1,2 @@
-* [`tough-cookie`](https://github.com/salesforce/tough-cookie)
+* [`tough-cookie`](https://github.com/salesforce/tough-cookie): backed by [Salesforce](https://github.com/salesforce), this is a massively adopted, (maybe even a bit overly) feature rich library, but, sadly, natively available as ESM only;
 * [`cookiejar`](https://github.com/bmeck/node-cookiejar)
