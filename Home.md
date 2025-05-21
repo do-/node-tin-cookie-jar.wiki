@@ -1,2 +1,2 @@
-* [`tough-cookie`](https://github.com/salesforce/tough-cookie): backed by [Salesforce](https://github.com/salesforce), this is a massively adopted, fully documented and (maybe even a bit overly) feature rich library, but natively available as ESM only;
-* [`cookiejar`](https://github.com/bmeck/node-cookiejar): a fairly popular CJS module doing the job, but barely documented.
+* [`tough-cookie`](https://github.com/salesforce/tough-cookie): backed by [Salesforce](https://github.com/salesforce), this is a massively adopted, fully documented and (maybe even a bit overly) feature rich library, natively available as [ESM](https://nodejs.org/api/esm.html) only;
+* [`cookiejar`](https://github.com/bmeck/node-cookiejar): a fairly popular [CJS](https://nodejs.org/api/modules.html) module doing the job, but barely documented and not at all easy to learn by source code.
