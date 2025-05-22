@@ -12,16 +12,15 @@ const cookies = res.getSetCookie ().map (src => new Cookie (src))
 |`domain`|`string`|[The `Domain` attribute](https://datatracker.ietf.org/doc/html/rfc6265#section-5.2.3)|  |
 |`expires`|`number`| `ms` since epoch to expiry |[`Expires`](https://datatracker.ietf.org/doc/html/rfc6265#section-5.2.1) / [`Max-Age`](https://datatracker.ietf.org/doc/html/rfc6265#section-5.2.2)|
 |`isExpired`|`boolean`| Whether this cookie is to delete | past `expires` or empty `value` |
-|`kv`|`string`|The 1st [`cookie-pair`](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1.1), unparsed | to be copied in `Cookie` headers as is |
 |`name`|`string`|The [`cookie-name`](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1.1)| |
+|`pair`|`string`|The [`cookie-pair`](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1.1), unparsed | to be copied in `Cookie` headers as is |
 |`path`|`string`|[The `Path` attribute](https://datatracker.ietf.org/doc/html/rfc6265#section-5.2.4)|  |
 |`secure`|`boolean`|[The `Secure` attribute](https://datatracker.ietf.org/doc/html/rfc6265#section-5.2.5)|  |
 |`src`|`string`|The source for this cookie: a [`Set-Cookie`](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1) value| constructor argument |
-|`value`|`string`|The decoded value | calculated based on `kv`
+|`value`|`string`|The decoded value | calculated based on `pair`
 
 # Methods
 ## Public
-
 ### `equals (oldValue)`
 For a given `oldValue` (supposed to be a `Cookie` instance with the same name) returns a `boolean` indicating whether `kv` or `expires` properties differ. The purpose of this method is to detect changes to trigger necessary storage updates. Only the value and expiry moment are supposed to change for an existing cookie.
 
@@ -34,3 +33,6 @@ This method returns a string in the [`Set-Cookie`](https://datatracker.ietf.org/
 * unneeded options (e. g. [`HttpOnly`](https://datatracker.ietf.org/doc/html/rfc6265#section-5.2.6)) are lost;
 * attributes order may change;
 * character cases and spacing are normalized.
+
+## Internal
+### `parseAV (av)`
