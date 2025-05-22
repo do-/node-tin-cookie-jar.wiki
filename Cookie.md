@@ -21,5 +21,9 @@ const cookies = res.getSetCookie ().map (src => new Cookie (src))
 
 # Methods
 ## Public
+
+### `equals (oldValue)`
+For a given `oldValue` (supposed to be a `Cookie` instance with the same name) returns a `boolean` indicating whether `kv` or `expires` properties differ. The purpose of this method is to detect changes to trigger necessary storage updates. Only the value and expiry moment are supposed to change for an existing cookie.
+
 ### `match (url)`
 For a given `{protocol, origin, pathname}` object (normally, a [`URL`](https://nodejs.org/docs/latest/api/url.html)), returns a `boolean` indicating whether this cookie must be included in the `Cookie` header based on `domain`, `path` and `secure` attributes.
