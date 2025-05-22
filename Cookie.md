@@ -4,6 +4,10 @@
 const {Cookie} = require ('tin-cookie-jar')
 const res = await fetch (/*...*/)
 const cookies = res.getSetCookie ().map (src => new Cookie (src))
+const cookieHeader = cookies
+  .filter (c => c.match (myUrl))
+    .map (c => c.pair)
+      .join ('; ')
 ```
 
 # Properties
