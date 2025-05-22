@@ -11,5 +11,6 @@ const cookies = res.getSetCookie ().map (src => new Cookie (src))
 |-|-|-|-|
 |`kv`|`string`|The 1st [`cookie-pair`](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1.1), unparsed | to be copied in `Cookie` headers as is |
 |`name`|`string`|The [`cookie-name`](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1.1)| |
+|`secure`|`boolean`|[The `Secure` attribute](https://datatracker.ietf.org/doc/html/rfc6265#section-5.2.5)|  |
 |`src`|`string`|The source for this cookie: a [`Set-Cookie`](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1) value| constructor argument |
 |`value`|`string`|The decoded value | calculated based on `kv`
