@@ -3,10 +3,12 @@
 ```js
 const {Cookie} = require ('tin-cookie-jar')
 const res = await fetch (/*...*/)
-const cookies = res.getSetCookie ().map (src =>  new Cookie (src))
+const cookies = res.getSetCookie ().map (src => new Cookie (src))
 ```
 
 # Properties
 |Name|Type|Description|
 |-|-|-|
+|`kv`|`string`|The 1st `cookie-pair`, unparsed (to be copied in `Cookie headers` as is) |
+|`name`|`string`|The `cookie-name`|
 |`src`|`string`|The source for this cookie; the unique argument to constructor; must be a [`Set-Cookie`](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1) value|
