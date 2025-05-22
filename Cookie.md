@@ -18,3 +18,8 @@ const cookies = res.getSetCookie ().map (src => new Cookie (src))
 |`secure`|`boolean`|[The `Secure` attribute](https://datatracker.ietf.org/doc/html/rfc6265#section-5.2.5)|  |
 |`src`|`string`|The source for this cookie: a [`Set-Cookie`](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1) value| constructor argument |
 |`value`|`string`|The decoded value | calculated based on `kv`
+
+# Methods
+## Public
+### `match (url)`
+For a given `{protocol, origin, pathname}` object (normally, a [`URL`](https://nodejs.org/docs/latest/api/url.html)), returns a `boolean` indicating whether this cookie must be included in the `Cookie` header based on `domain`, `path` and `secure` attributes.
