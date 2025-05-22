@@ -27,3 +27,9 @@ For a given `oldValue` (supposed to be a `Cookie` instance with the same name) r
 
 ### `match (url)`
 For a given `{protocol, origin, pathname}` object (normally, a [`URL`](https://nodejs.org/docs/latest/api/url.html)), returns a `boolean` indicating whether this cookie must be included in the `Cookie` header based on `domain`, `path` and `secure` attributes.
+
+### `toString ()`
+This method returns a string in the [`Set-Cookie`](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1) format which, passed as an argument to `new Cookie (...)`, will produce an instance with the same content. The result is not guaranteed to be equal to the original `src`:
+* [`Max-Age`](https://datatracker.ietf.org/doc/html/rfc6265#section-5.2.2) is converted to [`Expires`](https://datatracker.ietf.org/doc/html/rfc6265#section-5.2.1)
+* unneeded options (e. g. [`HttpOnly`](https://datatracker.ietf.org/doc/html/rfc6265#section-5.2.6)) are lost;
+* character cases and spacing are normalized.
