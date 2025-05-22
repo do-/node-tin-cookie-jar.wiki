@@ -29,9 +29,8 @@ For a given `oldValue` (supposed to be a `Cookie` instance with the same name) r
 For a given `{protocol, origin, pathname}` object (normally, a [`URL`](https://nodejs.org/docs/latest/api/url.html)), returns a `boolean` indicating whether this cookie must be included in the `Cookie` header based on `domain`, `path` and `secure` attributes.
 
 ### `toString ()`
-This method returns a string in the [`Set-Cookie`](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1) format which, passed as an argument to `new Cookie (...)`, will produce an instance with the same content. The result is not guaranteed to be equal to the original `src`:
+This method returns a string in the [`Set-Cookie`](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1) format which, passed as an argument to `new Cookie (...)`, will produce an instance with the same content. This method is not for forming `Set-Cookie` headers to send (as, in general, `tin-cookie-jar` is a client side library), only for storing `Cookie` class instances. The result is not guaranteed to be equal to the original `src`:
 * [`Max-Age`](https://datatracker.ietf.org/doc/html/rfc6265#section-5.2.2) is converted to [`Expires`];(https://datatracker.ietf.org/doc/html/rfc6265#section-5.2.1)
 * unneeded options (e. g. [`HttpOnly`](https://datatracker.ietf.org/doc/html/rfc6265#section-5.2.6)) are lost;
 * attributes order may change;
 * character cases and spacing are normalized.
-This method is not for forming `Set-Cookie` headers to send, only for storing `Cookie` class instances.
