@@ -10,6 +10,7 @@ const cookies = res.getSetCookie ().map (src => new Cookie (src))
 |Name|Type|Description|Notes
 |-|-|-|-|
 |`domain`|`string`|[The `Domain` attribute](https://datatracker.ietf.org/doc/html/rfc6265#section-5.2.3)|  |
+|`expires`|`number`| `ms` since epoch to expiry |[`Expires`](https://datatracker.ietf.org/doc/html/rfc6265#section-5.2.1) / [`Max-Age`](https://datatracker.ietf.org/doc/html/rfc6265#section-5.2.2)|
 |`kv`|`string`|The 1st [`cookie-pair`](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1.1), unparsed | to be copied in `Cookie` headers as is |
 |`name`|`string`|The [`cookie-name`](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1.1)| |
 |`path`|`string`|[The `Path` attribute](https://datatracker.ietf.org/doc/html/rfc6265#section-5.2.4)|  |
