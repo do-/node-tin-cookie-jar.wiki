@@ -41,8 +41,5 @@ Parses a [`cookie-pair` / `cookie-av`](https://datatracker.ietf.org/doc/html/rfc
 ### `parseAV1 (av)`
 Parses a [`cookie-av`](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1.1) without a `'='`, so consisting of the attribute name only.
 
-### `parseAV1 (av)`
-Parses a [`cookie-av`](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1.1) without a `'='`, so consisting of the attribute name only.
-
 ### `setOption (name, value)`
 For a known attribute `name`, sets the corresponding property `value`. Sets `domain` and `path` as is, converts `expires` and `max-age` to milliseconds since epoch, ignores all other.
