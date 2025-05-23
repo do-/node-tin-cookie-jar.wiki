@@ -49,3 +49,7 @@ const dataResult = await fetch (dataUrl, {
   //...
 })
 ```
+
+# Description
+
+The draft above almost completely describes the library's API. It's completely available via the [CookieJar](https://github.com/do-/node-tin-cookie-jar/wiki/CookieJar) class.
