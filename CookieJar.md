@@ -18,6 +18,7 @@ if (!cookieJar.get ('SESSIONID')) { // may be restored from file
   cookieJar.setCookies (authResult.headers.getSetCookie ())
 }
 
+const dataUrl = URL ('http...')
 const dataResult = await fetch (dataUrl, {
   headers: {
     cookie: this.cookieJar.getCookieHeader (dataUrl),
