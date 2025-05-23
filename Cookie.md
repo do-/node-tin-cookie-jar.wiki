@@ -16,7 +16,7 @@ const cookieHeader = cookies
 ```js
 const cookie = new Cookie ('sid=123; Secure; HttpOnly')
 ```
-The only parameter is the source text: a [`Set-Cookie`](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1) HTTP header value.
+The only parameter is the source text (stored as the `src` property): a [`Set-Cookie`](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1) HTTP header value.
 
 # Properties
 |Name|Type|Description|Notes
