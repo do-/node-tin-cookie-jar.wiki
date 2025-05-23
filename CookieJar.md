@@ -85,4 +85,6 @@ If `.isChanged` or `force` are true, rewrites the file at `path` with [serialize
 |`update`| An existing entry is overridden in `idx` with a new value
 |`delete`| An entry is deleted from `idx`
 
-In all cases, the cookie `name` is used as the payload. By default `isChanged` is set to `true` on any of these events.
+In all cases, the cookie `name` is used as the payload. 
+
+The handler installed by the constructor sets `isChanged` to `true` on any of these events.
