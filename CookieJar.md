@@ -56,7 +56,7 @@ For a given `{protocol, origin, pathname}` object (normally, a [`URL`](https://n
 For a given [iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators) (e. g. an Array) of string [Set-Cookie](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1) `values`, creates a new [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instance and stores it in `idx` using the `.name` as the key. `values` are processed sequentially, items with previously registerefd `name`s are overridden.
 
 ### `[Symbol.iterator]`
-A [generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators) yielding the sequence of all registered non-[expired](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#is_expired) [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instances.
+A [generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators) yielding all registered non-[expired](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#is_expired) [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instances.
 
 # Properties
 |Name|Type|Description|Notes
