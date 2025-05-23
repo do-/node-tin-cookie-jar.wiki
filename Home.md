@@ -29,8 +29,7 @@ const cookieJar = new CookieJar ({
 // ttl         : 1,   // minute(s)
 // cookieClass : class extends Cookie {/*...*/}
 })
-
-// cookieJar.on ('insert', name => {if (name === 'NID') console.log ('It spies on me!')})
+// .on ('insert', name => {if (name === 'NID') console.log ('It spies on me!')})
 
 ///// Getting cookies (authentication routine outline)
 
