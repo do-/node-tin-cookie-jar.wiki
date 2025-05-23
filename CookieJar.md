@@ -38,6 +38,11 @@ The only parameter is the bag of options:
 |`path`|`string`| A writable file path | May not exist |
 |`ttl`|`number`| The file's time to live, in minutes |  |
 
+# Methods
+## Public
+### `getCookieHeader (url)`
+For a given `{protocol, origin, pathname}` object (normally, a [`URL`](https://nodejs.org/docs/latest/api/url.html)), returns the [HTTP Cookie header](https://datatracker.ietf.org/doc/html/rfc6265#section-4.2) value based on current content.
+
 # Properties
 |Name|Type|Description|Notes
 |-|-|-|-|
