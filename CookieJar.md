@@ -33,10 +33,13 @@ const cookieJar = new CookieJar ({
 ```
 The only parameter is the bag of options:
 
+# Properties
 |Name|Type|Description|Notes
 |-|-|-|-|
-|`path`|`string`| A writable file path | May not exist |
-|`ttl`|`number`| The file's time to live, in minutes |  |
+|`idx`|`object`| Named collection of [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instances |  |
+|`isChanged`|`boolean`| Whether `idx` is out of sync with the file |  |
+|`path`|`string`| The file path | Constructor option, mandatory |
+|`ttl`|`number`| The file's time to live, in minutes | Constructor option |
 
 # Methods
 ## Public
@@ -72,11 +75,3 @@ Sets `isChanged` to `false`.
 
 ### `save (force=false)`
 If `.isChanged` or `force` are true, rewrites the file at `path` with [serialized](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#tostring-) non-[expired](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#is_expired) [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instances joined with newlines (`'\n'`) or deletes it if no cookies are found. Otherwise, does nothing. Used internally by `clear`, `getCookieHeader` and `setCookies`, API users don't need to call it.
-
-# Properties
-|Name|Type|Description|Notes
-|-|-|-|-|
-|`idx`|`object`| Named collection of [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instances |  |
-|`isChanged`|`boolean`| Whether `idx` is out of sync with the file |  |
-|`path`|`string`| The file path | Copied from the constructor option |
-|`ttl`|`number`| The file's time to live, in minutes | Copied from the constructor option |
