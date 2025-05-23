@@ -41,7 +41,7 @@ The only parameter is the bag of options having eponymous properties described b
 |`idx`|`object`| Named collection of [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instances |  |
 |`isChanged`|`boolean`| Whether `idx` is out of sync with the file |  |
 |`path`|`string`| The file path | Constructor option, mandatory |
-|`ttl`|`number`| The file's time to live, in minutes | Constructor option |
+|`ttl`|`number`| The file's time to live, in minutes | Constructor option, default `1` |
 
 # Methods
 ## Public
