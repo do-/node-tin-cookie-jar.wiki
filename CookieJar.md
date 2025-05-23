@@ -40,7 +40,6 @@ The only parameter is the bag of options:
 
 # Methods
 ## Public
-
 ### `del (name)`
 For a given `name`, deletes the corresponding cookie if it was registered. Otherwise, does nothing.
 
@@ -60,6 +59,11 @@ For a given [iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/G
 
 ### `[Symbol.iterator]`
 A [generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators) yielding all registered non-[expired](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#is_expired) [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instances.
+
+## Internal
+### `load ()`
+If the file at `path` exists and is not more than `ttl` minutes old, reads its content with `setCookies ()`. The stale file is deleted. This method is used internally by the constructor, API users don't need to use it.
+
 
 # Properties
 |Name|Type|Description|Notes
