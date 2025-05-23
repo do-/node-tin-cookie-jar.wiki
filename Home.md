@@ -56,4 +56,6 @@ const dataResult = await fetch (dataUrl, {
 
 The draft above almost completely describes the library's API. It's available via the [`CookieJar`](https://github.com/do-/node-tin-cookie-jar/wiki/CookieJar) class. The internal [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) class is exposed too, but solely for the case when you'll want to extend it and use your own `cookieClass`.
 
-`CookieJar` persists its contents using the synchronous file API. Some TEMP directory is always at hand and the overhead of writing a dozen lines once a second is considered totally negligible, so there was no apparent reason to make a memory only version nor for use a pluggable storage.
+`CookieJar` persists its content using the synchronous file API. Some TEMP directory is always at hand and the overhead of writing a dozen lines once a second is considered totally negligible, so there was no apparent reason to make a memory only version nor to use a pluggable storage.
+
+The file is written automatically, as a side effect of setting/getting cookies. It's loaded automatically too, by the constructor, unless the TTL is expired — in which case the outdated file is deleted and the `CookieJar` is created empty. So a script using the library, if interrupted and restarted shortly after, will recall cookies received in the past session.
