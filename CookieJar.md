@@ -1,0 +1,1 @@
+[`CookieJar`](https://github.com/do-/node-tin-cookie-jar/blob/main/lib/CookieJar.js)
