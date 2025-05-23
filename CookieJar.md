@@ -52,10 +52,10 @@ For a given `name`, returns the corresponding [Cookie](https://github.com/do-/no
 Otherwise, cleans up `idx` and the file and returns `undefined`.
 
 ### `getCookieHeader (url)`
-For a given `{protocol, origin, pathname}` object (normally, a [`URL`](https://nodejs.org/docs/latest/api/url.html)), returns the [HTTP Cookie header](https://datatracker.ietf.org/doc/html/rfc6265#section-4.2) value based on current content.
+For a given `{protocol, origin, pathname}` object (normally, a [`URL`](https://nodejs.org/docs/latest/api/url.html)), returns the [HTTP Cookie header](https://datatracker.ietf.org/doc/html/rfc6265#section-4.2) value based on current content. If expired cookies were detected and deleted, updates the file.
 
 ### `setCookies (values)`
-For a given [iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators) (e. g. an Array) of string [Set-Cookie](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1) `values`, creates a new [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instance and stores it in `idx` using the `.name` as the key. `values` are processed sequentially, items with previously registerefd `name`s are overridden.
+For a given [iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators) (e. g. an Array) of string [Set-Cookie](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1) `values`, creates a new [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instance and stores it in `idx` using the `.name` as the key. `values` are processed sequentially, items with previously registered `name`s are overridden. If changes were detected, updates the file.
 
 ### `[Symbol.iterator]`
 A [generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators) yielding all registered non-[expired](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#is_expired) [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instances.
