@@ -31,7 +31,7 @@ const cookieJar = new CookieJar ({
 // ttl:  10 // minutes
 })
 ```
-The only parameter is the bag of options:
+The only parameter is the bag of options having eponymous properties described below.
 
 # Properties
 |Name|Type|Description|Notes
