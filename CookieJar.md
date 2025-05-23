@@ -5,11 +5,12 @@ Its main purpose is to build [HTTP Cookie header](https://datatracker.ietf.org/d
 ```js
 const os = require ('node:os')
 const Path = require ('node:path')
-const {CookieJar} = require ('tin-cookie-jar')
+const {CookieJar, Cookie} = require ('tin-cookie-jar')
 
 const cookieJar = new CookieJar ({
-   path: Path.join (os.tmpdir (), 'myBotCookies.txt'),
-// ttl:  10 // minutes
+   path        : Path.join (os.tmpdir (), 'myBotCookies.txt'),
+// ttl         :  1,                             // minute(s)
+// cookieClass : class extends Cookie {/*...*/}
 })
 
 if (!cookieJar.get ('SESSIONID')) { // may be restored from file
@@ -38,10 +39,11 @@ The only parameter is the bag of options having eponymous properties described b
 # Properties
 |Name|Type|Description|Notes
 |-|-|-|-|
-|`idx`|`object`| Named collection of [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instances |  |
+|`cookieClass`|`function`| class of values | Constructor option, [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) by default |
+|`idx`|`object`| Named collection of `cookieClass` instances |  |
 |`isChanged`|`boolean`| Whether `idx` is out of sync with the file |  |
 |`path`|`string`| The file path | Constructor option, mandatory |
-|`ttl`|`number`| The file's time to live, in minutes | Constructor option, default `1` |
+|`ttl`|`number`| The file's time to live, in minutes | Constructor option, `1` by default|
 
 # Methods
 ## Public
@@ -52,7 +54,7 @@ Deletes all registered cookies from memory and the file from the disk.
 For a given `name`, deletes the corresponding cookie if it was registered. Otherwise, does nothing.
 
 ### `get (name)`
-For a given `name`, returns the corresponding [Cookie](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instance, unless it's [expired](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#is_expired).
+For a given `name`, returns the corresponding `cookieClass` instance, unless it's [expired](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#is_expired).
 
 Otherwise, cleans up `idx` and the file and returns `undefined`.
 
@@ -60,23 +62,23 @@ Otherwise, cleans up `idx` and the file and returns `undefined`.
 For a given `{protocol, origin, pathname}` object (normally, a [`URL`](https://nodejs.org/docs/latest/api/url.html)), returns the [HTTP Cookie header](https://datatracker.ietf.org/doc/html/rfc6265#section-4.2) value based on current content. If expired cookies were detected and deleted, updates the file.
 
 ### `setCookies (values)`
-For a given [iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators) (e. g. an Array) of string [Set-Cookie](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1) `values`, creates a new [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instance and stores it in `idx` using the `.name` as the key. `values` are processed sequentially, items with previously registered `name`s are overridden. If new cookies where added or [changes](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#equals-oldvalue) were detected for existing ones, updates the file.
+For a given [iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators) (e. g. an Array) of string [Set-Cookie](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1) `values`, creates a new `cookieClass` instance and stores it in `idx` using the `.name` as the key. `values` are processed sequentially, items with previously registered `name`s are overridden. If new cookies where added or [changes](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#equals-oldvalue) were detected for existing ones, updates the file.
 
 ### `[Symbol.iterator]`
-A [generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators) yielding all registered non-[expired](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#is_expired) [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instances.
+A [generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators) yielding all registered non-[expired](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#is_expired) `cookieClass` instances.
 
 ## Internal
 ### `load ()`
 If the file at `path` exists and is not more than `ttl` minutes old, reads its content with `setCookies ()`. The stale file is deleted. This method is used internally by the constructor, API users don't need to call it.
 
 ### `parse (src)`
-For a given `src` string, creates a new [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instance and stores it in `idx` using the `.name` as the key. Previously registered `name`s are overridden. Used by `setCookies`.
+For a given `src` string, creates a new `cookieClass` instance and stores it in `idx` using the `.name` as the key. Previously registered `name`s are overridden. Used by `setCookies`.
 
 ### `reset ()`
 Sets `isChanged` to `false`.
 
 ### `save (force=false)`
-If `.isChanged` or `force` are true, rewrites the file at `path` with [serialized](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#tostring-) non-[expired](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#is_expired) [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instances joined with newlines (`'\n'`) or deletes it if no cookies are found. Otherwise, does nothing. Used internally by `clear`, `getCookieHeader` and `setCookies`, API users don't need to call it.
+If `.isChanged` or `force` are true, rewrites the file at `path` with [serialized](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#tostring-) non-[expired](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#is_expired) `cookieClass` instances joined with newlines (`'\n'`) or deletes it if no cookies are found. Otherwise, does nothing. Used internally by `clear`, `getCookieHeader` and `setCookies`, API users don't need to call it.
 
 # Events
 |Name|Description
