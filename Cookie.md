@@ -23,7 +23,7 @@ The only parameter is the source text (stored as the `src` property): a [`Set-Co
 |-|-|-|-|
 |`domain`|`string`|[The `Domain` attribute](https://datatracker.ietf.org/doc/html/rfc6265#section-5.2.3)|  |
 |`expires`|`number`| `ms` since epoch to expiry |[`Expires`](https://datatracker.ietf.org/doc/html/rfc6265#section-5.2.1) / [`Max-Age`](https://datatracker.ietf.org/doc/html/rfc6265#section-5.2.2)|
-|`isExpired`|`boolean`| Whether this cookie is to delete | past `expires` or empty `value` |
+|<a name=is_expired>`isExpired`</a>|`boolean`| Whether this cookie is to delete | past `expires` or empty `value` |
 |`name`|`string`|The [`cookie-name`](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1.1)| |
 |`pair`|`string`|The [`cookie-pair`](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1.1), unparsed | to be copied in `Cookie` headers as is |
 |`path`|`string`|[The `Path` attribute](https://datatracker.ietf.org/doc/html/rfc6265#section-5.2.4)|  |
