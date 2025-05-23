@@ -1,4 +1,6 @@
-[`CookieJar`](https://github.com/do-/node-tin-cookie-jar/blob/main/lib/CookieJar.js) is a class representing a storable collection of [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instances. Its main purpose is to build [HTTP Cookie header](https://datatracker.ietf.org/doc/html/rfc6265#section-4.2) values based on previously received [Set-Cookie](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1)s.
+[`CookieJar`](https://github.com/do-/node-tin-cookie-jar/blob/main/lib/CookieJar.js) is a class representing an [observable](https://nodejs.org/docs/latest/api/events.html), automatically storable collection of [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instances. 
+
+Its main purpose is to build [HTTP Cookie header](https://datatracker.ietf.org/doc/html/rfc6265#section-4.2) values based on previously received [Set-Cookie](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1)s.
 
 ```js
 const os = require ('node:os')
@@ -75,3 +77,12 @@ Sets `isChanged` to `false`.
 
 ### `save (force=false)`
 If `.isChanged` or `force` are true, rewrites the file at `path` with [serialized](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#tostring-) non-[expired](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#is_expired) [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instances joined with newlines (`'\n'`) or deletes it if no cookies are found. Otherwise, does nothing. Used internally by `clear`, `getCookieHeader` and `setCookies`, API users don't need to call it.
+
+# Events
+|Name|Description
+|-|-|
+|`insert`| An entry is added to `idx`
+|`update`| An existing entry is overridden in `idx` with a new value
+|`delete`| An entry is deleted from `idx`
+
+In all cases, the cookie `name` is used as the payload. By default `isChanged` is set to `true` on any of these events.
