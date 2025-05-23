@@ -56,5 +56,6 @@ For a given [iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/G
 |Name|Type|Description|Notes
 |-|-|-|-|
 |`idx`|`object`| Named collection of [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instances |  |
+|`isChanged`|`boolean`| Whether `idx` is out of sync with the file |  |
 |`path`|`string`| The file path | Copied from the constructor option |
 |`ttl`|`number`| The file's time to live, in minutes | Copied from the constructor option |
