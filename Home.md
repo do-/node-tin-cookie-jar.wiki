@@ -43,7 +43,7 @@ if (!cookieJar.get ('SESSIONID')) { // may be restored from file
 const dataUrl = URL ('http...')
 const dataResult = await fetch (dataUrl, {
   headers: {
-    cookie: this.cookieJar.getCookieHeader (dataUrl), // dataUrl is for filtering
+    cookie: this.cookieJar.getCookieHeader (dataUrl), // dataUrl is for filtering on domain/path/secure
     //...
   },
   //...
