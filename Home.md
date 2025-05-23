@@ -59,3 +59,5 @@ The draft above almost completely describes the library's API. It's available vi
 `CookieJar` persists its content using the synchronous file API. Some TEMP directory is always at hand and the overhead of writing a dozen lines once a second is considered totally negligible, so there was no apparent reason to make a memory only version nor to use a pluggable storage.
 
 The file is written automatically, as a side effect of setting/getting cookies. It's loaded automatically too, by the constructor, unless the TTL is expired — in which case the outdated file is deleted and the `CookieJar` is created empty. So a script using the library, if interrupted and restarted shortly after, will recall cookies received in the past session.
+
+`CookieJar` checks for cookies' expiry times during both get and set operations, and updates the file when changes occur. To implement this logic, but avoid redundant operations, `CookieJar` is made observable: on each change, an event is emitted, the handler sets up a common internal flag, the file is wrote is the flag is set. The API user is free to add custom handlers for those events for logging etc.
