@@ -23,3 +23,17 @@ const dataResult = await fetch (dataUrl, {
   //...
 })
 ```
+
+# Constructor
+```js
+const cookieJar = new CookieJar ({
+   path: Path.join (os.tmpdir (), 'myBotCookies.txt'),
+// ttl:  10 // minutes
+})
+```
+The only parameter is the bag of options:
+
+|Name|Type|Description|Notes
+|-|-|-|-|
+|`path`|`string`| A writable file path | May not exist |
+|`ttl`|`number`| The file's time to live, in minutes |  |
