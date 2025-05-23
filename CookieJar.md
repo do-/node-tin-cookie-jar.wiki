@@ -10,4 +10,14 @@ const cookieJar = new CookieJar ({
 // ttl:  10 // minutes
 })
 
+if (!cookieJar.get ('SESSIONID')) {
+  const authResult = await fetch (authUrl, authOptions)
+  cookieJar.setCookies (authResult.headers.getSetCookie ())
+}
+
+const dataResult = await fetch (dataUrl, {
+  headers: {
+    cookie: this.cookieJar.getCookieHeader (dataUrl)
+  }
+})
 ```
