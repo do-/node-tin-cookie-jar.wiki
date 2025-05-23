@@ -17,7 +17,9 @@ if (!cookieJar.get ('SESSIONID')) { // may be restored from file
 
 const dataResult = await fetch (dataUrl, {
   headers: {
-    cookie: this.cookieJar.getCookieHeader (dataUrl)
-  }
+    cookie: this.cookieJar.getCookieHeader (dataUrl),
+    //...
+  },
+  //...
 })
 ```
