@@ -15,10 +15,14 @@ npm install tin-cookie-jar
 const os   = require ('node:os')
 const Path = require ('node:path')
 
+///// Accessing to the API
+
 const {
   CookieJar, 
 //  Cookie            // just in case you want to subclass it
 } = require ('tin-cookie-jar')
+
+///// Initializing
 
 const cookieJar = new CookieJar ({
    path        : Path.join (os.tmpdir (), 'myBotCookies.txt'),
@@ -26,12 +30,16 @@ const cookieJar = new CookieJar ({
 // cookieClass : class extends Cookie {/*...*/}
 })
 
+// cookieJar.on ('insert', name => {if (name === 'NID') console.log ('It spies on me!')})
+
+///// Getting cookies (authentication routine outline)
+
 if (!cookieJar.get ('SESSIONID')) { // may be restored from file
   const authResult = await fetch (authUrl, authOptions)
   cookieJar.setCookies (authResult.headers.getSetCookie ())
 }
 
-// cookieJar.on ('insert', name => {if (name === 'NID') console.log ('It spies on me!')})
+///// Using known cookies in subsequent requests
 
 const dataResult = await fetch (dataUrl, {
   headers: {
