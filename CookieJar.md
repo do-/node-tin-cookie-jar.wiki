@@ -42,5 +42,5 @@ The only parameter is the bag of options:
 |Name|Type|Description|Notes
 |-|-|-|-|
 |`idx`|`object`| Named collection of [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instances |  |
-|`path`|`string`| The file path |  |
-|`ttl`|`number`| The file's time to live, in minutes |  |
+|`path`|`string`| The file path | Copied from the constructor option |
+|`ttl`|`number`| The file's time to live, in minutes | Copied from the constructor option |
