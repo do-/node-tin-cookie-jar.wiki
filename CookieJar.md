@@ -37,3 +37,10 @@ The only parameter is the bag of options:
 |-|-|-|-|
 |`path`|`string`| A writable file path | May not exist |
 |`ttl`|`number`| The file's time to live, in minutes |  |
+
+# Properties
+|Name|Type|Description|Notes
+|-|-|-|-|
+|`idx`|`object`| Named collection of [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instances |  |
+|`path`|`string`| The file path |  |
+|`ttl`|`number`| The file's time to live, in minutes |  |
