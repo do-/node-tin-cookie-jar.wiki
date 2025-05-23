@@ -50,7 +50,7 @@ Otherwise, cleans up `idx` and the file and returns `undefined`.
 For a given `{protocol, origin, pathname}` object (normally, a [`URL`](https://nodejs.org/docs/latest/api/url.html)), returns the [HTTP Cookie header](https://datatracker.ietf.org/doc/html/rfc6265#section-4.2) value based on current content.
 
 ### `setCookies (values)`
-For a given [iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators) (e. g. an Array) of string [Set-Cookie](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1) `values`, creates a new [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instance and stores it in `idx`. `values` are processed sequentially, items with known `name`s are overridden.
+For a given [iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators) (e. g. an Array) of string [Set-Cookie](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1) `values`, creates a new [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instance and stores it in `idx` using the `.name` as the key. `values` are processed sequentially, items with previously registerefd `name`s are overridden.
 
 # Properties
 |Name|Type|Description|Notes
