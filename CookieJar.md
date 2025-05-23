@@ -67,8 +67,11 @@ If the file at `path` exists and is not more than `ttl` minutes old, reads its c
 ### `parse (src)`
 For a given `src` string, creates a new [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instance and stores it in `idx` using the `.name` as the key. Previously registered `name`s are overridden. Used by `setCookies`.
 
+### `reset ()`
+Sets `isChanged` to `false`.
+
 ### `save (force=false)`
-If `.isChanged` or `force` are true, rewrites the file at `path` with [serialized](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#tostring-) non-[expired](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#is_expired) [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instances joined with newlines (`'\n'`) or deletes it if no cookies are found. Otherwise, does nothing. Used internally by `getCookieHeader` and `setCookies`, API users don't need to call it.
+If `.isChanged` or `force` are true, rewrites the file at `path` with [serialized](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#tostring-) non-[expired](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#is_expired) [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instances joined with newlines (`'\n'`) or deletes it if no cookies are found. Otherwise, does nothing. Used internally by `empty`, `getCookieHeader` and `setCookies`, API users don't need to call it.
 
 # Properties
 |Name|Type|Description|Notes
