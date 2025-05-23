@@ -28,6 +28,8 @@ if (!cookieJar.get ('SESSIONID')) { // may be restored from file
   cookieJar.setCookies (authResult.headers.getSetCookie ())
 }
 
+// cookieJar.on ('insert', name => {if (name === 'NID') console.log ('It spies on me!')})
+
 const dataResult = await fetch (dataUrl, {
   headers: {
     cookie: this.cookieJar.getCookieHeader (dataUrl),
