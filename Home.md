@@ -1,4 +1,4 @@
-`tin-cookie-jar` is a client side [cookie](https://datatracker.ietf.org/doc/html/rfc6265) library.
+`tin-cookie-jar` is a client side [cookie](https://datatracker.ietf.org/doc/html/rfc6265) library for data scraping and similar tasks.
 
 # Motivation
 At the start of this project, the node.js ecosystem already contained several modules implementing client side collections of [HTTP Cookies](https://datatracker.ietf.org/doc/html/rfc6265), informally named _cookie jars_. For instance:
