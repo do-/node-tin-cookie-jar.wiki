@@ -40,11 +40,11 @@ The only parameter is the bag of options:
 
 # Methods
 ## Public
-### `del (name)`
-For a given `name`, deletes the corresponding cookie if it was registered. Otherwise, does nothing.
+### `clear ()`
+Deletes all registered cookies from memory and the file from the disk.
 
-### `empty ()`
-Deletes all registered cookies.
+### `delete (name)`
+For a given `name`, deletes the corresponding cookie if it was registered. Otherwise, does nothing.
 
 ### `get (name)`
 For a given `name`, returns the corresponding [Cookie](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instance, unless it's [expired](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#is_expired).
@@ -71,7 +71,7 @@ For a given `src` string, creates a new [`Cookie`](https://github.com/do-/node-t
 Sets `isChanged` to `false`.
 
 ### `save (force=false)`
-If `.isChanged` or `force` are true, rewrites the file at `path` with [serialized](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#tostring-) non-[expired](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#is_expired) [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instances joined with newlines (`'\n'`) or deletes it if no cookies are found. Otherwise, does nothing. Used internally by `empty`, `getCookieHeader` and `setCookies`, API users don't need to call it.
+If `.isChanged` or `force` are true, rewrites the file at `path` with [serialized](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#tostring-) non-[expired](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#is_expired) [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instances joined with newlines (`'\n'`) or deletes it if no cookies are found. Otherwise, does nothing. Used internally by `clear`, `getCookieHeader` and `setCookies`, API users don't need to call it.
 
 # Properties
 |Name|Type|Description|Notes
