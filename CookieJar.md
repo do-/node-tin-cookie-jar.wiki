@@ -44,6 +44,9 @@ The only parameter is the bag of options:
 ### `del (name)`
 For a given `name`, deletes the corresponding cookie if it was registered. Otherwise, does nothing.
 
+### `empty ()`
+Removes all registered cookies.
+
 ### `get (name)`
 For a given `name`, returns the corresponding [Cookie](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instance, unless it's [expired](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#is_expired).
 
