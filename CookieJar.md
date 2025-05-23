@@ -40,6 +40,10 @@ The only parameter is the bag of options:
 
 # Methods
 ## Public
+
+### `get (name)`
+For a given `name`, returns the corresponding [Cookie](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instance, unless it's [expired](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#is_expired).
+
 ### `getCookieHeader (url)`
 For a given `{protocol, origin, pathname}` object (normally, a [`URL`](https://nodejs.org/docs/latest/api/url.html)), returns the [HTTP Cookie header](https://datatracker.ietf.org/doc/html/rfc6265#section-4.2) value based on current content.
 
