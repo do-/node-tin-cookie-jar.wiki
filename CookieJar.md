@@ -1,1 +1,13 @@
 [`CookieJar`](https://github.com/do-/node-tin-cookie-jar/blob/main/lib/CookieJar.js) is a class representing a storable collection of [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instances. Its main purpose is to build [HTTP Cookie header](https://datatracker.ietf.org/doc/html/rfc6265#section-4.2) values based on previously received [Set-Cookie](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1)s.
+
+```
+const os = require ('node:os')
+const Path = require ('node:path')
+const {CookieJar} = require ('tin-cookie-jar')
+
+const cookieJar = new CookieJar ({
+   path: Path.join (os.tmpdir (), 'myBotCookies.txt'),
+// ttl:  10 // minutes
+})
+
+```
