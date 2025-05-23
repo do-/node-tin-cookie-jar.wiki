@@ -40,6 +40,7 @@ if (!cookieJar.get ('SESSIONID')) { // may be restored from file
 
 ///// Using known cookies in subsequent requests
 
+const dataUrl = URL ('http...')
 const dataResult = await fetch (dataUrl, {
   headers: {
     cookie: this.cookieJar.getCookieHeader (dataUrl),
