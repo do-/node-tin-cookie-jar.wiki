@@ -12,10 +12,13 @@ npm install tin-cookie-jar
 
 # Usage
 ```js
-const os          = require ('node:os')
-const Path        = require ('node:path')
+const os   = require ('node:os')
+const Path = require ('node:path')
 
-const {CookieJar} = require ('tin-cookie-jar')
+const {
+  CookieJar, 
+//  Cookie
+} = require ('tin-cookie-jar')
 
 const cookieJar = new CookieJar ({
    path        : Path.join (os.tmpdir (), 'myBotCookies.txt'),
