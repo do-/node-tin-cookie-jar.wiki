@@ -62,13 +62,13 @@ A [generator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iter
 
 ## Internal
 ### `load ()`
-If the file at `path` exists and is not more than `ttl` minutes old, reads its content with `setCookies ()`. The stale file is deleted. This method is used internally by the constructor, API users don't need to use it.
+If the file at `path` exists and is not more than `ttl` minutes old, reads its content with `setCookies ()`. The stale file is deleted. This method is used internally by the constructor, API users don't need to call it.
 
 ### `parse (src)`
 For a given `src` string, creates a new [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instance and stores it in `idx` using the `.name` as the key. Previously registered `name`s are overridden. Used by `setCookies`.
 
 ### `save (force=false)`
-If `.isChanged` or `force` are true, rewrites the file at `path` with [serialized](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#tostring-) non-[expired](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#is_expired) [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instances joined with newlines (`'\n'`). Otherwise, does nothing.
+If `.isChanged` or `force` are true, rewrites the file at `path` with [serialized](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#tostring-) non-[expired](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie#is_expired) [`Cookie`](https://github.com/do-/node-tin-cookie-jar/wiki/Cookie) instances joined with newlines (`'\n'`) or deletes it if no cookies are found. Otherwise, does nothing. Used internally by `getCookieHeader` and `setCookies`, API users don't need to call it.
 
 # Properties
 |Name|Type|Description|Notes
