@@ -12,6 +12,11 @@ const cookieHeader = cookies
     .map (c => c.pair)
       .join ('; ')
 ```
+# Constructor
+```js
+const cookie = new Cookie ('sid=123; Secure; HttpOnly')
+```
+The only parameter is the source text: a [`Set-Cookie`](https://datatracker.ietf.org/doc/html/rfc6265#section-4.1) HTTP header value.
 
 # Properties
 |Name|Type|Description|Notes
