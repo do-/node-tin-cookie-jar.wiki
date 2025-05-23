@@ -1,3 +1,5 @@
+`tin-cookie-jar` is a client side [cookie](https://datatracker.ietf.org/doc/html/rfc6265) library.
+
 # Motivation
 At the start of this project, the node.js ecosystem already contained several modules implementing client side collections of [HTTP Cookies](https://datatracker.ietf.org/doc/html/rfc6265), informally named _cookie jars_. For instance:
 * [`tough-cookie`](https://github.com/salesforce/tough-cookie): backed by [Salesforce](https://github.com/salesforce), this is a massively adopted, perfectly documented and (maybe even a bit overly) feature rich [ESM](https://nodejs.org/api/esm.html);
