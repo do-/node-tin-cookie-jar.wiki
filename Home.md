@@ -18,8 +18,9 @@ const Path        = require ('node:path')
 const {CookieJar} = require ('tin-cookie-jar')
 
 const cookieJar = new CookieJar ({
-   path: Path.join (os.tmpdir (), 'myBotCookies.txt'),
-// ttl:  10 // minutes
+   path        : Path.join (os.tmpdir (), 'myBotCookies.txt'),
+// ttl         : 1,                             // minute(s)
+// cookieClass : class extends Cookie {/*...*/}
 })
 
 if (!cookieJar.get ('SESSIONID')) { // may be restored from file
