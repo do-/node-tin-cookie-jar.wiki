@@ -17,12 +17,12 @@ const Path = require ('node:path')
 
 const {
   CookieJar, 
-//  Cookie
+//  Cookie            // just in case you want to subclass it
 } = require ('tin-cookie-jar')
 
 const cookieJar = new CookieJar ({
    path        : Path.join (os.tmpdir (), 'myBotCookies.txt'),
-// ttl         : 1,                             // minute(s)
+// ttl         : 1,   // minute(s)
 // cookieClass : class extends Cookie {/*...*/}
 })
 
